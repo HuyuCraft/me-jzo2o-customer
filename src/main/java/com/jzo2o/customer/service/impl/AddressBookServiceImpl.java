@@ -160,8 +160,9 @@ public class AddressBookServiceImpl extends ServiceImpl<AddressBookMapper, Addre
     @Override
     public PageResult<AddressBookResDTO> page(AddressBookPageQueryReqDTO addressBookPageQueryReqDTO) {
         Page<AddressBook> page = PageUtils.parsePageQuery(addressBookPageQueryReqDTO, AddressBook.class);
-
-        LambdaQueryWrapper<AddressBook> queryWrapper = Wrappers.<AddressBook>lambdaQuery().eq(AddressBook::getUserId, UserContext.currentUserId());
+        //获取当前用户id
+        Long userId = UserContext.currentUserId();
+        LambdaQueryWrapper<AddressBook> queryWrapper = Wrappers.<AddressBook>lambdaQuery().eq(AddressBook::getUserId, userId);
         Page<AddressBook> serveTypePage = addressBookMapper.selectPage(page, queryWrapper);
         return PageUtils.toPage(serveTypePage, AddressBookResDTO.class);
     }
