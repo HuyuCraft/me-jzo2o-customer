@@ -9,7 +9,6 @@ import com.jzo2o.customer.model.dto.response.EvaluationAndOrdersResDTO;
 import com.jzo2o.customer.model.dto.response.EvaluationResDTO;
 import com.jzo2o.customer.model.dto.response.EvaluationTokenDto;
 import com.jzo2o.customer.service.EvaluationService;
-import com.jzo2o.mvc.utils.UserContext;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;

@@ -12,7 +12,6 @@ import com.jzo2o.customer.model.dto.response.CertificationStatusDTO;
 import com.jzo2o.customer.model.dto.response.ServeProviderSettingsGetResDTO;
 import com.jzo2o.customer.model.dto.response.ServeSettingsStatusResDTO;
 import com.jzo2o.customer.service.*;
-import com.jzo2o.mvc.utils.UserContext;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;

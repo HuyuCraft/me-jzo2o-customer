@@ -1,6 +1,7 @@
 package com.jzo2o.customer.controller.consumer;
 
 import com.jzo2o.api.customer.dto.request.EvaluationSubmitReqDTO;
+import com.jzo2o.common.utils.UserContext;
 import com.jzo2o.customer.model.dto.request.AuditReqDTO;
 import com.jzo2o.customer.model.dto.request.EvaluationPageByTargetReqDTO;
 import com.jzo2o.customer.model.dto.request.LikeOrCancelReqDTO;
@@ -9,7 +10,6 @@ import com.jzo2o.customer.model.dto.response.BooleanResDTO;
 import com.jzo2o.customer.model.dto.response.EvaluationAndOrdersResDTO;
 import com.jzo2o.customer.model.dto.response.EvaluationResDTO;
 import com.jzo2o.customer.service.EvaluationService;
-import com.jzo2o.mvc.utils.UserContext;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;

@@ -13,6 +13,7 @@ import com.jzo2o.api.foundations.dto.response.ServeTypeSimpleResDTO;
 import com.jzo2o.common.model.CurrentUserInfo;
 import com.jzo2o.common.utils.BeanUtils;
 import com.jzo2o.common.utils.CollUtils;
+import com.jzo2o.common.utils.UserContext;
 import com.jzo2o.customer.mapper.ServeSkillMapper;
 import com.jzo2o.customer.model.domain.ServeProviderSync;
 import com.jzo2o.customer.model.domain.ServeSkill;
@@ -23,7 +24,6 @@ import com.jzo2o.customer.service.IServeProviderService;
 import com.jzo2o.customer.service.IServeProviderSettingsService;
 import com.jzo2o.customer.service.IServeProviderSyncService;
 import com.jzo2o.customer.service.IServeSkillService;
-import com.jzo2o.mvc.utils.UserContext;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

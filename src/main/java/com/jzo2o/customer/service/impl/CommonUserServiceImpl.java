@@ -13,10 +13,10 @@ import com.jzo2o.api.orders.OrdersApi;
 import com.jzo2o.api.publics.WechatApi;
 import com.jzo2o.api.publics.dto.response.PhoneResDTO;
 import com.jzo2o.common.model.PageResult;
+import com.jzo2o.common.utils.UserContext;
 import com.jzo2o.customer.mapper.CommonUserMapper;
 import com.jzo2o.customer.model.domain.CommonUser;
 import com.jzo2o.customer.service.ICommonUserService;
-import com.jzo2o.mvc.utils.UserContext;
 import com.jzo2o.mysql.utils.PageUtils;
 import org.springframework.stereotype.Service;
 
