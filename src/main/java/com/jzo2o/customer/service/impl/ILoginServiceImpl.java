@@ -17,6 +17,7 @@ import com.jzo2o.common.utils.JwtTool;
 import com.jzo2o.common.utils.StringUtils;
 import com.jzo2o.customer.model.domain.CommonUser;
 import com.jzo2o.customer.model.domain.ServeProvider;
+import com.jzo2o.customer.model.dto.request.InstitutionRegisterReqDTO;
 import com.jzo2o.customer.model.dto.request.LoginForCustomerReqDTO;
 import com.jzo2o.customer.model.dto.request.LoginForWorkReqDTO;
 import com.jzo2o.customer.model.dto.response.LoginResDTO;
@@ -129,5 +130,35 @@ public class ILoginServiceImpl implements ILoginService {
         //构建token
         String token = jwtTool.createToken(commonUser.getId(), commonUser.getNickname(), commonUser.getAvatar(), UserType.C_USER);
         return new LoginResDTO(token);
+    }
+
+    /**
+     * 机构注册
+     * @param institutionRegisterReqDTO
+     */
+    @Override
+    public void registerInstitution(InstitutionRegisterReqDTO institutionRegisterReqDTO) {
+        // 数据校验
+        if(StringUtils.isEmpty(institutionRegisterReqDTO.getVerifyCode())){
+            throw new BadRequestException("验证码错误，请重新获取");
+        }
+        //远程调用publics服务校验验证码是否正确
+        boolean verifyResult = smsCodeApi.verify(institutionRegisterReqDTO.getPhone(), SmsBussinessTypeEnum.INSTITION_REGISTER, institutionRegisterReqDTO.getVerifyCode()).getIsSuccess();
+        if(!verifyResult) {
+            throw new BadRequestException("验证码错误，请重新获取");
+        }
+        // 登录校验
+        // 根据手机号和用户类型获取服务人员或机构信息
+        ServeProvider serveProvider = serveProviderService.findByPhoneAndType(institutionRegisterReqDTO.getPhone(),UserType.INSTITUTION);
+        // 账号禁用校验
+        if(serveProvider != null && CommonStatusConstants.USER_STATUS_FREEZE == serveProvider.getStatus()) {
+            throw new CommonException(ErrorInfo.Code.ACCOUNT_FREEZED, serveProvider.getAccountLockReason());
+        }
+        // 自动注册
+        if(serveProvider == null) {
+            //密码加密
+            String pw = passwordEncoder.encode(institutionRegisterReqDTO.getPassword());
+            serveProviderService.add(institutionRegisterReqDTO.getPhone(), UserType.INSTITUTION, pw);
+        }
     }
 }

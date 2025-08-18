@@ -16,17 +16,11 @@ import com.jzo2o.common.enums.EnableStatusEnum;
 import com.jzo2o.common.enums.SmsBussinessTypeEnum;
 import com.jzo2o.common.expcetions.BadRequestException;
 import com.jzo2o.common.model.PageResult;
-import com.jzo2o.common.utils.BeanUtils;
-import com.jzo2o.common.utils.CollUtils;
-import com.jzo2o.common.utils.IdUtils;
-import com.jzo2o.common.utils.ObjectUtils;
 import com.jzo2o.common.utils.*;
 import com.jzo2o.customer.mapper.ServeProviderMapper;
 import com.jzo2o.customer.model.domain.*;
 import com.jzo2o.customer.model.dto.ServeSkillSimpleDTO;
-import com.jzo2o.customer.model.dto.request.InstitutionRegisterReqDTO;
 import com.jzo2o.customer.model.dto.request.InstitutionResetPasswordReqDTO;
-import com.jzo2o.customer.model.dto.request.ServePickUpReqDTO;
 import com.jzo2o.customer.model.dto.request.ServeProviderPageQueryReqDTO;
 import com.jzo2o.customer.model.dto.response.CertificationStatusDTO;
 import com.jzo2o.customer.model.dto.response.ServeProviderBasicInformationResDTO;
@@ -54,7 +48,7 @@ import java.util.stream.Collectors;
  * @since 2023-07-17
  */
 @Service
-public class ServeProviderServiceImpl extends ServiceImpl<ServeProviderMapper, ServeProvider> implements IServeProviderService {
+public class    ServeProviderServiceImpl extends ServiceImpl<ServeProviderMapper, ServeProvider> implements IServeProviderService {
 
     @Resource
     private PasswordEncoder passwordEncoder;
@@ -203,6 +197,31 @@ public class ServeProviderServiceImpl extends ServiceImpl<ServeProviderMapper, S
             AgencyCertification agencyCertification = agencyCertificationService.getById(providerId);
             return BeanUtil.toBean(agencyCertification,CertificationStatusDTO.class);
         }
+    }
+
+    /**
+     * 机构重置密码
+     * @param institutionResetPasswordReqDTO
+     */
+    @Override
+    public void resetPassword(InstitutionResetPasswordReqDTO institutionResetPasswordReqDTO) {
+        // 数据校验
+        if(StringUtils.isEmpty(institutionResetPasswordReqDTO.getVerifyCode())){
+            throw new BadRequestException("验证码错误，请重新获取");
+        }
+        //远程调用publics服务校验验证码是否正确
+        boolean verifyResult = smsCodeApi.verify(institutionResetPasswordReqDTO.getPhone(), SmsBussinessTypeEnum.INSTITUTION_RESET_PASSWORD, institutionResetPasswordReqDTO.getVerifyCode()).getIsSuccess();
+        if(!verifyResult) {
+            throw new BadRequestException("验证码错误，请重新获取");
+        }
+        //校验手机号是否存在
+        ServeProvider serveProvider = findByPhoneAndType(institutionResetPasswordReqDTO.getPhone(), UserType.INSTITUTION);
+        if(serveProvider == null) {
+            throw new BadRequestException("该手机号未注册");
+        }
+        //修改密码
+        serveProvider.setPassword(passwordEncoder.encode(institutionResetPasswordReqDTO.getPassword()));
+        updateById(serveProvider);
     }
 
     /**
