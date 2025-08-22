@@ -1,7 +1,6 @@
 package com.jzo2o.customer.controller.consumer;
 
 import com.jzo2o.api.customer.dto.request.EvaluationSubmitReqDTO;
-import com.jzo2o.common.utils.UserContext;
 import com.jzo2o.customer.model.dto.request.AuditReqDTO;
 import com.jzo2o.customer.model.dto.request.EvaluationPageByTargetReqDTO;
 import com.jzo2o.customer.model.dto.request.LikeOrCancelReqDTO;
@@ -10,6 +9,7 @@ import com.jzo2o.customer.model.dto.response.BooleanResDTO;
 import com.jzo2o.customer.model.dto.response.EvaluationAndOrdersResDTO;
 import com.jzo2o.customer.model.dto.response.EvaluationResDTO;
 import com.jzo2o.customer.service.EvaluationService;
+import com.jzo2o.common.utils.UserContext;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -17,6 +17,7 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -42,9 +43,9 @@ public class EvaluationController {
     @GetMapping("/pageByTarget")
     @ApiOperation("根据对象属性分页查询评价列表")
     public List<EvaluationResDTO> pageByTargetId(EvaluationPageByTargetReqDTO evaluationPageByTargetReqDTO) {
-        return evaluationService.pageByTarget(evaluationPageByTargetReqDTO);
+        return new ArrayList<EvaluationResDTO>();
+//        return evaluationService.pageByTarget(evaluationPageByTargetReqDTO);
     }
-
     @DeleteMapping("/{id}")
     @ApiOperation("删除评价")
     @ApiImplicitParams({

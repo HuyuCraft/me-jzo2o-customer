@@ -1,18 +1,17 @@
 package com.jzo2o.customer.model.domain;
 
+import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
+import java.time.LocalDateTime;
+import java.io.Serializable;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
 
-import java.io.Serializable;
-import java.time.LocalDateTime;
-
 /**
  * <p>
- * 机构认证信息表
+ * 机构认证审核表
  * </p>
  *
  * @author itcast
@@ -36,6 +35,7 @@ public class AgencyCertificationAudit implements Serializable {
      * 机构id
      */
     private Long serveProviderId;
+
     /**
      * 企业名称
      */
@@ -87,7 +87,7 @@ public class AgencyCertificationAudit implements Serializable {
     private Integer certificationStatus;
 
     /**
-     * 拒绝原因
+     * 驳回原因
      */
     private String rejectReason;
 

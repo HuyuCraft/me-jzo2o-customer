@@ -3,20 +3,22 @@ package com.jzo2o.customer.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.jzo2o.customer.model.domain.BankAccount;
 import com.jzo2o.customer.model.dto.request.BankAccountUpsertReqDTO;
+import com.jzo2o.customer.model.dto.response.BankAccountResDTO;
 
 /**
- * 客户中心登录业务
+ * <p>
+ * 银行账户 服务类
+ * </p>
+ *
+ * @author itcast
+ * @since 2023-09-06
  */
 public interface IBankAccountService extends IService<BankAccount> {
-    /**
-     *  新增或更新银行账号信息接口
-     * @param bankAccountUpsertReqDTO
-     */
-    void saveOrUpdate(BankAccountUpsertReqDTO bankAccountUpsertReqDTO);
 
     /**
-     * 查询当前用户银行账号信息接口
-     * @return
+     * 新增或更新
+     *
+     * @param bankAccountUpsertReqDTO 银行账号新增或更新模型
      */
-    BankAccount queryCurrentUserBankAccount();
+    void upsert(BankAccountUpsertReqDTO bankAccountUpsertReqDTO);
 }

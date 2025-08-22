@@ -15,7 +15,6 @@ import com.jzo2o.api.orders.dto.response.ServeProviderIdResDTO;
 import com.jzo2o.common.constants.UserType;
 import com.jzo2o.common.expcetions.ForbiddenOperationException;
 import com.jzo2o.common.model.CurrentUserInfo;
-import com.jzo2o.common.utils.UserContext;
 import com.jzo2o.customer.client.EvaluationHttpClient;
 import com.jzo2o.customer.model.domain.CommonUser;
 import com.jzo2o.customer.model.domain.ServeProvider;
@@ -29,6 +28,7 @@ import com.jzo2o.customer.properties.EvaluationProperties;
 import com.jzo2o.customer.service.EvaluationService;
 import com.jzo2o.customer.service.ICommonUserService;
 import com.jzo2o.customer.service.IServeProviderService;
+import com.jzo2o.common.utils.UserContext;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 

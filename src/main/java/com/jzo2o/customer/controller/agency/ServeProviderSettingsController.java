@@ -1,11 +1,11 @@
 package com.jzo2o.customer.controller.agency;
 
-import com.jzo2o.common.utils.UserContext;
 import com.jzo2o.customer.model.dto.request.ServePickUpReqDTO;
 import com.jzo2o.customer.model.dto.request.ServeScopeSetReqDTO;
 import com.jzo2o.customer.model.dto.response.ServeProviderSettingsGetResDTO;
 import com.jzo2o.customer.model.dto.response.ServeSettingsStatusResDTO;
 import com.jzo2o.customer.service.IServeProviderSettingsService;
+import com.jzo2o.common.utils.UserContext;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.validation.annotation.Validated;

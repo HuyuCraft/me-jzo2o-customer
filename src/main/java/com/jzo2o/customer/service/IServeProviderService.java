@@ -6,6 +6,7 @@ import com.jzo2o.api.customer.dto.response.ServeProviderResDTO;
 import com.jzo2o.api.customer.dto.response.ServeProviderSimpleResDTO;
 import com.jzo2o.common.model.PageResult;
 import com.jzo2o.customer.model.domain.ServeProvider;
+import com.jzo2o.customer.model.dto.request.InstitutionRegisterReqDTO;
 import com.jzo2o.customer.model.dto.request.InstitutionResetPasswordReqDTO;
 import com.jzo2o.customer.model.dto.request.ServeProviderPageQueryReqDTO;
 import com.jzo2o.customer.model.dto.response.CertificationStatusDTO;
@@ -65,6 +66,12 @@ public interface IServeProviderService extends IService<ServeProvider> {
      */
     ServeProvider findById(Long id);
 
+    /**
+     * 注册机构用户
+     *
+     * @param institutionRegisterReqDTO
+     */
+    void registerInstitution(InstitutionRegisterReqDTO institutionRegisterReqDTO);
 
     /**
      * 新增用户
@@ -74,6 +81,19 @@ public interface IServeProviderService extends IService<ServeProvider> {
      * @param password 机构登录密码
      */
     ServeProvider add(String phone, Integer type, String password);
+
+    /**
+     * 机构密码重置
+     *
+     * @param institutionResetPasswordReqDTO
+     */
+    void resetPassword(InstitutionResetPasswordReqDTO institutionResetPasswordReqDTO);
+
+//    /**
+//     * 校验是否完成首次配置，如果完成则打上标记
+//     * @param currentUserId
+//     */
+//    void settingStatus(Long currentUserId);
 
     ServeProviderResDTO findServeProviderInfo(Long id);
 
@@ -120,10 +140,4 @@ public interface IServeProviderService extends IService<ServeProvider> {
      * @return
      */
     CertificationStatusDTO getCertificationStatus(Integer userType, Long providerId);
-
-    /**
-     * 机构重置密码
-     * @param institutionResetPasswordReqDTO
-     */
-    void resetPassword(InstitutionResetPasswordReqDTO institutionResetPasswordReqDTO);
 }
